@@ -9,7 +9,7 @@ $posts = $db->query("SELECT posts.*, users.email AS author_email FROM posts LEFT
     <ul>
         <?php foreach ($posts as $post): ?>
             <li>
-                <a href="view_post.php?id=<?php echo $post["id"]; ?>"><?php echo $post["title"]; ?></a>
+                <a href="view_post.php?id=<?php echo $post["id"]; ?>"><?php echo htmlspecialchars($post["title"]); ?></a>
                 (par <?php echo $post["author_email"]; ?>)
             </li>
         <?php endforeach; ?>

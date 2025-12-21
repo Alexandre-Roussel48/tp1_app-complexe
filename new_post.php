@@ -15,12 +15,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $content = $_POST["content"] ?? "";
     $authorId = $_SESSION["user_id"];
 
-    $sql = "INSERT INTO posts (author_id, title, content, created_at) VALUES ($authorId, '$title', '$content', datetime('now'))";
+    // Use prepared statement to prevent SQL injection
+    $sql = "INSERT INTO posts (author_id, title, content, created_at) VALUES (:author_id, :title, :content, datetime('now'))";
     try {
-        $db->exec($sql);
+        $stmt = $db->prepare($sql);
+        $stmt->bindParam(':author_id', $authorId, PDO::PARAM_INT);
+        $stmt->bindParam(':title', $title, PDO::PARAM_STR);
+        $stmt->bindParam(':content', $content, PDO::PARAM_STR);
+        $stmt->execute();
         $message = "Article créé.";
     } catch (Exception $e) {
-        $message = "Erreur lors de la création : " . $e->getMessage();
+        error_log("Post creation error: " . $e->getMessage());
+        $message = "Erreur lors de la création de l'article.";
     }
 }
 ?>

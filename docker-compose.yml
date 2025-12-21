@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   tp-secu-blog:
     build: .
@@ -7,3 +5,11 @@ services:
       - "8080:80"
     volumes:
       - ./uploads:/var/www/html/uploads
+    develop:
+      watch:
+        - action: sync+restart
+          path: .
+          target: /var/www/html
+          ignore:
+            - uploads/
+            - .git/
